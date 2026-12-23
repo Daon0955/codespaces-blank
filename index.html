@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오답노트 - 자격증 공부</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">오</div>
+        <div>
+          <strong>오답노트</strong>
+          <span>자격증 학습 플래너</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          대시보드
+        </button>
+        <button class="nav-item" data-view="list">
+          <svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          오답 목록
+        </button>
+        <button class="nav-item" data-view="review">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+          복습하기
+        </button>
+      </nav>
+
+      <div class="exam-card">
+        <div class="exam-card-head">
+          <span>내 시험 일정</span>
+          <button aria-label="시험 일정 편집">•••</button>
+        </div>
+        <strong>정보처리기사 필기</strong>
+        <div class="exam-date">
+          <span id="exam-due">D-42</span>
+          <span>2026.03.07</span>
+        </div>
+        <div class="progress"><span style="width:68%"></span></div>
+        <small>평균 목표 달성률 68%</small>
+      </div>
+
+      <button class="profile">
+        <span class="avatar">KM</span>
+        <span><strong>김민준</strong><small>학습자</small></span>
+        <span class="chevron">›</span>
+      </button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumbs"><span>학습 관리</span><b>/</b><strong id="page-title">대시보드</strong></div>
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="알림">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+          </button>
+          <button class="add-btn" id="open-add"><span>＋</span> 오답 추가</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">TODAY'S LEARNING</p>
+            <h1>오늘도 한 걸음, 목표에 가까워져요.</h1>
+          </div>
+          <div class="date-chip">
+            <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+            <span id="today-date"></span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon peach">↗</div>
+            <div><span>이번 주 오답</span><strong id="weekly-count">12</strong><small class="up">＋3 지난주 대비</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">✓</div>
+            <div><span>복습 완료</span><strong id="review-count">28</strong><small class="up">＋8 이번 주</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon violet">⌁</div>
+            <div><span>정답률</span><strong id="accuracy">74%</strong><small class="up">＋6% 상승</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">◷</div>
+            <div><span>연속 학습</span><strong id="streak">7일</strong><small>최고 기록 14일</small></div>
+          </article>
+        </div>
+
+        <div class="main-grid">
+          <section class="panel wrong-panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">RECENT NOTES</p>
+                <h2>최근 오답 목록</h2>
+              </div>
+              <button class="text-btn" id="view-all">전체 보기 <span>›</span></button>
+            </div>
+            <div class="filters">
+              <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" placeholder="문제 검색" /></label>
+              <select id="category-filter" aria-label="과목 필터">
+                <option value="all">전체 과목</option>
+                <option value="소프트웨어 설계">소프트웨어 설계</option>
+                <option value="데이터베이스 구축">데이터베이스 구축</option>
+                <option value="소프트웨어 개발">소프트웨어 개발</option>
+                <option value="정보 시스템 구축">정보 시스템 구축</option>
+              </select>
+            </div>
+            <div class="question-list" id="question-list"></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel review-panel">
+              <div class="panel-head compact">
+                <div><p class="section-kicker">FOCUS REVIEW</p><h2>오늘의 복습</h2></div>
+              </div>
+              <div class="progress-ring" id="review-ring" style="--value:68">
+                <div><strong id="ring-value">68%</strong><span>완료</span></div>
+              </div>
+              <div class="review-legend">
+                <div><span class="dot complete"></span><b id="completed-count">17</b><small>완료</small></div>
+                <div><span class="dot remain"></span><b id="remaining-count">8</b><small>남음</small></div>
+              </div>
+              <button class="review-btn" id="start-review">복습 시작하기 <span>→</span></button>
+            </section>
+
+            <section class="panel schedule-panel">
+              <div class="panel-head compact">
+                <div><p class="section-kicker">WEEKLY PLAN</p><h2>주간 학습</h2></div>
+              </div>
+              <div class="bar-chart" id="bar-chart">
+                <div><span style="height:55%"></span><small>월</small></div>
+                <div><span style="height:78%"></span><small>화</small></div>
+                <div><span style="height:62%"></span><small>수</small></div>
+                <div><span style="height:88%"></span><small>목</small></div>
+                <div><span class="today" style="height:72%"></span><small>금</small></div>
+                <div><span style="height:38%"></span><small>토</small></div>
+                <div><span style="height:24%"></span><small>일</small></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="add-dialog">
+      <form method="dialog" id="add-form">
+        <div class="dialog-head">
+          <div><p class="section-kicker">NEW WRONG NOTE</p><h2>오답 문제 추가</h2></div>
+          <button type="button" class="close-btn" id="close-add">×</button>
+        </div>
+        <label>문제 내용<textarea id="question-input" required placeholder="틀린 문제를 입력하세요"></textarea></label>
+        <div class="form-row">
+          <label>과목<select id="subject-input" required>
+            <option>소프트웨어 설계</option><option>데이터베이스 구축</option><option>소프트웨어 개발</option><option>정보 시스템 구축</option>
+          </select></label>
+          <label>난이도<select id="difficulty-input"><option>하</option><option selected>중</option><option>상</option></select></label>
+        </div>
+        <label>선택지 또는 키워드<input id="choices-input" placeholder="예: ㄱ, ㄴ, ㄷ, ㄹ" /></label>
+        <label>정답 및 메모<textarea id="answer-input" placeholder="정답과 헷갈렸던 이유를 기록하세요"></textarea></label>
+        <div class="dialog-actions"><button type="button" class="cancel-btn" id="cancel-add">취소</button><button type="submit" class="save-btn">저장하기</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="review-dialog">
+      <div class="review-card">
+        <div class="dialog-head">
+          <div><p class="section-kicker">TODAY'S REVIEW</p><h2 id="review-title">복습하기</h2></div>
+          <button type="button" class="close-btn" id="close-review">×</button>
+        </div>
+        <div class="review-progress"><span id="review-progress-bar"></span></div>
+        <p class="review-subject" id="review-subject"></p>
+        <h3 id="review-question"></h3>
+        <p class="review-answer" id="review-answer"></p>
+        <div class="review-actions">
+          <button class="retry-btn" id="retry-btn">다시 어려움</button>
+          <button class="mastered-btn" id="mastered-btn">정답 완료</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
